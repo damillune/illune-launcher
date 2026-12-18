@@ -1,0 +1,82 @@
+# Illune Launcher: builds the signed APK on every push to the `illune` branch.
+# Lawnchair's own workflows (CI, Crowdin...) are disabled in this fork.
+name: Illune Build
+
+on:
+  push:
+    branches: [ illune ]
+    paths-ignore:
+      - '**.md'
+      - '.idea/**'
+  workflow_dispatch:
+
+concurrency:
+  group: illune-build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # SHA-256 of Illune's signing certificate (public, used to check the APK)
+  EXPECTED_CERT_SHA256: d3ad54338dfecbf68c3a721ebb71deb5f0e6e368b292d18fe62122b29664ec23
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'zulu'
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Write signing info
+        env:
+          KEYSTORE: ${{ secrets.KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          for v in KEYSTORE KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Secret $v manquant (Settings > Secrets and variables > Actions)."
+              exit 1
+            fi
+          done
+          printf '%s' "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/illune.jks"
+          {
+            echo "storeFile=$RUNNER_TEMP/illune.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+
+      - name: Build APK
+        run: ./gradlew assembleLawnWithQuickstepGithubRelease
+
+      - name: Check APK signature
+        run: |
+          APK=$(find build/outputs/apk -name '*.apk' | head -n 1)
+          echo "APK: $APK"
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)
+          CERTS=$("$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs "$APK")
+          echo "$CERTS"
+          if ! echo "$CERTS" | grep -qi "SHA-256 digest: $EXPECTED_CERT_SHA256"; then
+            echo "::error::L'APK n'est pas signé avec la clé d'Illune."
+            exit 1
+          fi
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: IlluneLauncher-${{ github.run_number }}
+          path: build/outputs/apk/**/*.apk
+          retention-days: 30
+
+      - name: Remove signing files
+        if: always()
+        run: rm -f keystore.properties "$RUNNER_TEMP/illune.jks"
