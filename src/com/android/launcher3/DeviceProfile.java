@@ -350,6 +350,10 @@ public class DeviceProfile {
     private float workspacePaddingVerticalFactor;
     private float widgetPaddingFactor;
     private float drawerPaddingTopFactor;
+    // Illune: home screen horizontal margin WITHOUT the user's home padding factor, so that the
+    // app drawer only follows its own margin setting (raw value, and value after icon scaling).
+    private int illuneRawHorizontalMarginPx;
+    private int illuneDrawerBaseHorizontalMarginPx;
     private PreferenceManager2 preferenceManager2 = null;
 
     /** TODO: Once we fully migrate to staged split, remove "isMultiWindowMode" */
@@ -667,6 +671,9 @@ public class DeviceProfile {
         }
 
         desiredWorkspaceHorizontalMarginPx = getHorizontalMarginPx(inv, res);
+        // Illune: keep the margin before the home padding factor for the app drawer
+        illuneRawHorizontalMarginPx = desiredWorkspaceHorizontalMarginPx;
+        illuneDrawerBaseHorizontalMarginPx = desiredWorkspaceHorizontalMarginPx;
         // Lawnchair: scale the horizontal workspace margin at the source so the cell layout
         // width calculation uses the scaled value too. Otherwise cells keep their original
         // width and get centered, leaving a visible side gap even at factor 0.
@@ -1340,6 +1347,8 @@ public class DeviceProfile {
             cellYPaddingPx = Math.max(0, cellHeightPx - cellContentHeight) / 2;
             desiredWorkspaceHorizontalMarginPx =
                     (int) (desiredWorkspaceHorizontalMarginOriginalPx * scale);
+            // Illune: same icon scaling for the app drawer base margin
+            illuneDrawerBaseHorizontalMarginPx = (int) (illuneRawHorizontalMarginPx * scale);
         } else {
             if (isVerticalLayout && iconScale < 1f) {
                 iconSizePx = Math.max(1, pxFromDp(inv.iconSize[mTypeIndex], mMetrics, iconScale));
@@ -1456,8 +1465,9 @@ public class DeviceProfile {
                     + allAppsPadding.left + allAppsPadding.right;
             allAppsLeftRightMargin = Math.max(1, (mDeviceProperties.getAvailableWidthPx() - usedWidth) / 2);
         } else if (!mIsResponsiveGrid) {
+            // Illune: base the drawer on the margin without the home padding factor
             allAppsPadding.left = allAppsPadding.right =
-                    Math.max(0, desiredWorkspaceHorizontalMarginPx + cellLayoutHorizontalPadding
+                    Math.max(0, illuneDrawerBaseHorizontalMarginPx + cellLayoutHorizontalPadding
                             - (getAllAppsProfile().getBorderSpacePx().x / 2));
         }
         var allAppLeftRightMarginMultiplier = PreferenceCacheExtensionsKt
