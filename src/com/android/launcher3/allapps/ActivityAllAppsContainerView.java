@@ -121,6 +121,8 @@ import app.lawnchair.preferences.PreferenceManager;
 import app.lawnchair.preferences2.PreferenceManager2;
 import app.lawnchair.theme.color.tokens.ColorTokens;
 import app.lawnchair.util.LawnchairUtilsKt;
+// Illune:
+import app.illune.drawer.IlluneDrawerBackground;
 import app.lawnchair.ui.StretchRecyclerViewContainer;
 
 /**
@@ -1000,7 +1002,10 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
         } else {
             defaultColor = mBottomSheetBackgroundColorOverBlur;
         }
-        int newColor = LawnchairUtilsKt.getAllAppsBackgroundColor(mActivityContext, defaultColor);
+        // Illune: opaque panel when the blur is off (battery saver), like the Pixel Launcher
+        int newColor = Flags.allAppsBlur() && !blurEnabled
+                ? IlluneDrawerBackground.blurFallbackColor(mActivityContext, defaultColor)
+                : LawnchairUtilsKt.getAllAppsBackgroundColor(mActivityContext, defaultColor);
         if (mCachedBottomSheetBgColor != newColor) {
             mCachedBottomSheetBgColor = newColor;
             return true;
