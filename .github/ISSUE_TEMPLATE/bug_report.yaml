@@ -1,90 +1,79 @@
-name: Bug report
-description: Create a report to help us address issues you are facing with the app.
-labels: [bug, 'status: needs triage']
-type: Bug
+name: 🐞 Bug
+description: Quelque chose ne marche pas, plante ou se comporte bizarrement.
+title: "[Bug] "
+labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        > [!IMPORTANT]
-        > Lawnchair's issue tracker is maintained on a best-effort basis.
-        > Due to limited resources, we do not guarantee that all issues will be triaged or checked by the developers.
-
-        Thanks for taking the time to file this issue! Here are a few things to do before submitting:
-        1. Use the [**latest nightly version**](https://github.com/LawnchairLauncher/lawnchair#development-builds) when reporting bugs.
-        2. [**Read our documentation**](https://docs.lawnchair.app/) for common issues; if it is, please don't create an issue about it.
-        3. Search **both [open and closed issues](https://github.com/LawnchairLauncher/lawnchair/issues?q=is%3Aissue+sort%3Aupdated-desc+)** for your bug.
+        Un bug = un ticket. Plus c'est précis, plus la correction est rapide.
+        **Astuce :** une capture d'écran ou une courte vidéo vaut mieux qu'un long texte (glisse-la simplement dans un champ).
 
   - type: textarea
-    id: bug-description
+    id: probleme
     attributes:
-      label: Describe the bug
-      description: A clear and concise description of what the bug is.
+      label: Que se passe-t-il ?
+      description: Décris le problème tel que tu le vois.
+      placeholder: Quand je ferme un dossier, l'icône clignote avant de revenir à sa place.
     validations:
       required: true
 
   - type: textarea
-    id: steps-to-reproduce
+    id: etapes
     attributes:
-      label: Steps to reproduce
-      description: Steps to reproduce the bug. **Be specific** on what steps you need to do to encounter this bug.
+      label: Comment le reproduire ?
+      description: Les étapes pour faire apparaître le bug, dans l'ordre.
       placeholder: |
-        1. Go to '...'
-        2. Click on '....'
-        3. Scroll down to '...'
-        4. See error
-    validations:
-      required: true
-
-  - type: textarea
-    id: expected-behavior
-    attributes:
-      label: Expected behavior
-      description: A clear and concise description of what you expected to happen.
-    validations:
-      required: true
-
-  - type: textarea
-    id: screenshots
-    attributes:
-      label: Screenshots
-      description: If applicable, add screenshots to help explain your problem.
+        1. Ouvrir un dossier sur l'écran d'accueil
+        2. Appuyer sur Retour
+        3. Regarder l'icône du dossier
     validations:
       required: false
 
   - type: textarea
-    id: device-info
+    id: attendu
     attributes:
-      label: Device information
-      description: Provide details about your device, OS, app version, etc.
-      placeholder: |
-        - Device: Google Pixel 9
-        - OS: stock Android 12.0
+      label: Ce que tu attendais
+      description: Comment ça devrait se passer (par exemple comme dans le Pixel Launcher).
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequence
+    attributes:
+      label: Fréquence
+      options:
+        - À chaque fois
+        - Souvent
+        - Rarement
+        - Une seule fois
     validations:
       required: true
 
-  - type: input
-    id: app-version
+  - type: dropdown
+    id: gravite
     attributes:
-      label: App version
-      description: |
-        Open Lawnchair settings > About to view the app version.
-
-        On nightly builds, **long-press** the version name and paste the GitHub link here.
-      placeholder: |
-        15 Beta 1
+      label: Gravité
+      options:
+        - Bloquant (plantage, appli inutilisable)
+        - Gênant au quotidien
+        - Détail visuel
     validations:
       required: true
 
   - type: textarea
-    id: additional-context
+    id: captures
     attributes:
-      label: Additional context
-      description: |
-        Add any other context about the problem here.
+      label: Captures d'écran, vidéo ou message d'erreur
+      description: Glisse les fichiers ici. Si un message d'erreur s'est affiché, copie son texte.
+    validations:
+      required: false
 
-        If this is a crash report, paste or link the crash message here.
-      placeholder: |
-        Crash log: https://katb.in/examplelink
+  - type: input
+    id: version
+    attributes:
+      label: Version d'Illune
+      description: Le numéro du build GitHub (le chiffre après IlluneLauncher-, par ex. 3) ou Paramètres d'Illune > À propos.
+      placeholder: "3"
     validations:
       required: false

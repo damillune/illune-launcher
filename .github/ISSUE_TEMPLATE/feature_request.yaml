@@ -1,62 +1,60 @@
-name: Feature request
-description: Suggest features you want the developers (or contributors) to make for the launcher.
-labels: [feature-request, 'status: needs triage']
-type: Feature
+name: ✨ Idée
+description: Une fonction à ajouter, un réglage à personnaliser, un détail de style à changer.
+title: "[Idée] "
+labels: [enhancement]
 body:
   - type: markdown
     attributes:
       value: |
-        > [!IMPORTANT]
-        > Lawnchair's issue tracker is maintained on a best-effort basis — due to limited resources, we do not guarantee that all issues will be triaged or checked by the developers.
-
-        Thanks for taking the time to file this issue! Here are a few things to do before submitting:
-        1. Use the [**latest nightly version**](https://github.com/LawnchairLauncher/lawnchair#development-builds) when requesting.
-        2. [**Read the docs**](https://docs.lawnchair.app/) to check if your request is already planned by the developers.
-        3. Search **both [open and closed issues](https://github.com/LawnchairLauncher/lawnchair/issues?q=is%3Aissue+sort%3Aupdated-desc+)** for your feature request.
-
-        Please keep in mind that **we may not always implement this feature request**.
+        Une idée = un ticket. Pas besoin de savoir comment la coder : décris simplement le résultat voulu.
+        **Astuce :** une capture du Pixel Launcher, de Smart Launcher ou d'une autre appli aide énormément.
 
   - type: textarea
-    id: feature-description
+    id: idee
     attributes:
-      label: Describe the feature
-      description: A clear and concise description of what the feature is.
-    validations:
-      required: true
-
-  - type: textarea
-    id: feature-usefulness
-    attributes:
-      label: Why would it be useful to add?
-      description: Explain why this feature would be useful to you
+      label: Ce que tu veux
+      description: Le résultat que tu imagines, vu de l'utilisateur.
+      placeholder: Pouvoir choisir la forme des dossiers (cercle, carré arrondi, fleur…) indépendamment de celle des icônes.
     validations:
       required: true
 
   - type: dropdown
-    id: feature-in-version-two
+    id: zone
     attributes:
-      label: Did the feature exist in Lawnchair Legacy?
-      description: |
-        See [this documentation page](https://docs.lawnchair.app/community/about/project-history#what-happened-to-lawnchair-legacy) for more info about Lawnchair Legacy, previously known as Lawnchair 2.
-
+      label: Où dans l'appli ?
+      multiple: true
       options:
-        - "Yes"
-        - "No"
+        - Écran d'accueil
+        - Dock
+        - Tiroir d'applications
+        - Dossiers
+        - Widgets
+        - Barre de recherche
+        - At a Glance (widget date/météo)
+        - Icônes
+        - Gestes
+        - Animations
+        - Couleurs et thème (Material 3 Expressive)
+        - Paramètres d'Illune
+        - Autre
     validations:
       required: true
 
   - type: textarea
-    id: feature-examples
+    id: reference
     attributes:
-      label: Example(s)
-      description: Post screenshots/drawings/links/etc of the feature request, or proof-of-concept images about the feature.
-    validations:
-      required: true
-
-  - type: textarea
-    id: additional-context
-    attributes:
-      label: Additional context
-      description: Add any other context about the feature here.
+      label: Comment c'est fait ailleurs ?
+      description: Pixel Launcher, Smart Launcher ou autre. Glisse des captures ici si tu peux.
     validations:
       required: false
+
+  - type: dropdown
+    id: priorite
+    attributes:
+      label: Priorité
+      options:
+        - Indispensable
+        - Important
+        - Bonus
+    validations:
+      required: true
