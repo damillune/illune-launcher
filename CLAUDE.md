@@ -24,7 +24,9 @@ poussée de Smart Launcher, une fluidité parfaite et une intégration Material 
 - **`illune`** : branche de travail et branche par défaut. Tout le développement se fait ici.
 - **`16-dev`** : copie intacte de Lawnchair. Ne jamais y faire de modifications.
 - Les commits sont signés `damillune <265388047+damillune@users.noreply.github.com>`.
-- Pour fermer un ticket automatiquement, mettre `Fixes #N` dans le message de commit.
+- Tickets : mettre `Refs #N` dans le message de commit (le commit apparaît dans le ticket).
+  **Ne pas utiliser `Fixes #N`** : le ticket se fermerait dès l'envoi, avant le test.
+  C'est Illune qui ferme le ticket après avoir validé la correction sur son téléphone.
 
 ## Compilation
 
