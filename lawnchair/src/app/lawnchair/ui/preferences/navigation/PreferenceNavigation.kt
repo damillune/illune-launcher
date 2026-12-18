@@ -176,6 +176,8 @@ fun PreferenceNavigation(
         composable<AppDrawerFolder>(
             deepLinks = getDeepLink(AppDrawerFolder),
         ) { AppDrawerFoldersPreference() }
+        // Illune: app drawer color lab
+        composable<IlluneColorLabRoute> { app.illune.ui.IlluneColorLabPreferences() }
 
         composable<Search>(
             deepLinks = getDeepLink(Search()),

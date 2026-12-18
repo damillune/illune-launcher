@@ -37,6 +37,8 @@ import com.android.systemui.shared.system.InteractionJankMonitorWrapper;
 import java.util.concurrent.TimeUnit;
 
 import app.lawnchair.util.LawnchairUtilsKt;
+// Illune:
+import app.illune.drawer.IlluneDrawerBackground;
 
 /**
  * Definition for AllApps state
@@ -217,7 +219,9 @@ public class AllAppsState extends LauncherState {
             backgroundColor = LawnchairUtilsKt.getAllAppsBackgroundColor(launcher, 
                 ColorTokens.WidgetsPickerScrim.resolveColor(launcher));
         } else {
-            backgroundColor = ColorTokens.AllAppsScrimColor.resolveColor(launcher);
+            // Illune: backdrop from the color lab when it is enabled
+            backgroundColor = IlluneDrawerBackground.backdropColor(launcher,
+                    ColorTokens.AllAppsScrimColor.resolveColor(launcher));
         }
         return new ScrimColors(backgroundColor, /* foregroundColor */ Color.TRANSPARENT);
     }

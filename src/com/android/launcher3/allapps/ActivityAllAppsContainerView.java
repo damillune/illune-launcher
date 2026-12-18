@@ -1002,10 +1002,8 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
         } else {
             defaultColor = mBottomSheetBackgroundColorOverBlur;
         }
-        // Illune: opaque panel when the blur is off (battery saver), like the Pixel Launcher
-        int newColor = Flags.allAppsBlur() && !blurEnabled
-                ? IlluneDrawerBackground.blurFallbackColor(mActivityContext, defaultColor)
-                : LawnchairUtilsKt.getAllAppsBackgroundColor(mActivityContext, defaultColor);
+        // Illune: opaque when the blur is off (battery saver), color lab, or Lawnchair's color
+        int newColor = IlluneDrawerBackground.panelColor(mActivityContext, defaultColor, blurEnabled);
         if (mCachedBottomSheetBgColor != newColor) {
             mCachedBottomSheetBgColor = newColor;
             return true;

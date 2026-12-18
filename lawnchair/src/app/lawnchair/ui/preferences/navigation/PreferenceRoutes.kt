@@ -173,6 +173,10 @@ data object AppDrawerFolder : PreferenceRoute, PreferenceDeepLink {
     override val deepLink = "$URI/app-drawer-folder"
 }
 
+// Illune: app drawer color lab
+@Serializable
+data object IlluneColorLabRoute : PreferenceRoute
+
 @Serializable
 data class AppDrawerAppListToFolder(val id: Int) : PreferenceRoute
 

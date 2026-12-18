@@ -104,6 +104,12 @@ fun AppDrawerPreferences(
                 valueRange = 0F..1F,
                 showAsPercentage = true,
             )
+            // Illune: app drawer color lab
+            NavigationActionPreference(
+                label = stringResource(id = R.string.illune_color_lab_title),
+                destination = app.lawnchair.ui.preferences.navigation.IlluneColorLabRoute,
+                subtitle = stringResource(id = R.string.illune_color_lab_summary),
+            )
             ColorPreference(preference = prefs2.workProfileTabBackgroundColor)
             SwitchPreference(
                 label = stringResource(id = R.string.work_profile_tab_container_background_label),
