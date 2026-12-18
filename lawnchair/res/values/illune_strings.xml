@@ -4,7 +4,7 @@
     <!-- App drawer color lab -->
     <string name="illune_color_lab_title">Color lab</string>
     <string name="illune_color_lab_summary">Fine-tune the drawer card and the backdrop behind it</string>
-    <string name="illune_color_lab_intro">The drawer card is made of two translucent layers on top of the blurred wallpaper: a base layer that lightens or darkens, and a color layer that tints. A backdrop is also drawn behind the card. Changes apply when you reopen the drawer.</string>
+    <string name="illune_color_lab_intro">The drawer card is made of two translucent layers on top of the blurred wallpaper: a base layer that lightens or darkens, and a color layer that tints. A backdrop is also drawn behind the card. Default values reproduce the Pixel Launcher drawer. Changes apply when you reopen the drawer.</string>
     <string name="illune_color_lab_enable">Use the color lab</string>
     <string name="illune_color_lab_enable_desc">Replaces the drawer background color and opacity settings</string>
     <string name="illune_color_lab_light">Light theme</string>
@@ -21,7 +21,7 @@
     <string name="illune_color_lab_palette_accent1">Accent 1</string>
     <string name="illune_color_lab_palette_accent2">Accent 2</string>
     <string name="illune_color_lab_palette_accent3">Accent 3</string>
-    <string name="illune_color_lab_reset">Reset to Android values</string>
-    <string name="illune_color_lab_reset_desc">Back to the public Android recipe for every layer</string>
+    <string name="illune_color_lab_reset">Back to the Pixel recipe</string>
+    <string name="illune_color_lab_reset_desc">Restores the Pixel Launcher values on every layer</string>
     <string name="illune_color_lab_reset_confirm">Reset every layer of the color lab?</string>
 </resources>

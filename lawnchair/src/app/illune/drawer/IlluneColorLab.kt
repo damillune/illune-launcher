@@ -20,7 +20,8 @@ import app.lawnchair.theme.color.tokens.setLStar
  * the drawer card (a palette-colored layer drawn over a near-neutral base layer) and the
  * backdrop drawn behind the card, in order to match the Pixel Launcher.
  *
- * Defaults are the public AOSP recipe (Android 16 QPR2 / Android 17):
+ * Defaults are the Pixel Launcher look, matched by eye on a Pixel by Illune (December 2026).
+ * The public AOSP recipe (Android 16 QPR2 / 17) is lighter and more transparent:
  * - shade_panel_fg = accent1_100 (light) / accent1_800 (dark) at 32%
  * - shade_panel_bg = neutral1 at L* 98 (light) / L* 4 (dark) at 32%
  * - shade_panel_scrim = #404040 (gray, L* ~27) at 40%
@@ -37,10 +38,23 @@ object IlluneColorLab {
     private const val KEY_ENABLED = "color_lab_enabled"
     private const val KEY_PREFIX = "color_lab_"
 
+    /** The Pixel Launcher recipe. */
     fun defaultSpec(layer: Layer, dark: Boolean): LayerSpec = when (layer) {
-        Layer.COLOR -> LayerSpec(Palette.ACCENT1, if (dark) 20 else 90, 0.32f)
-        Layer.BASE -> LayerSpec(Palette.NEUTRAL1, if (dark) 4 else 98, 0.32f)
-        Layer.BACKDROP -> LayerSpec(Palette.GRAY, 27, 0.40f)
+        Layer.COLOR -> if (dark) {
+            LayerSpec(Palette.ACCENT1, 20, 0.32f)
+        } else {
+            LayerSpec(Palette.ACCENT1, 90, 0.44f)
+        }
+        Layer.BASE -> if (dark) {
+            LayerSpec(Palette.NEUTRAL1, 4, 0.30f)
+        } else {
+            LayerSpec(Palette.NEUTRAL1, 97, 0.60f)
+        }
+        Layer.BACKDROP -> if (dark) {
+            LayerSpec(Palette.NEUTRAL1, 0, 0.64f)
+        } else {
+            LayerSpec(Palette.NEUTRAL1, 5, 0.36f)
+        }
     }
 
     private fun prefs(context: Context): SharedPreferences =
@@ -49,8 +63,9 @@ object IlluneColorLab {
     private fun key(layer: Layer, dark: Boolean, field: String) =
         "$KEY_PREFIX${if (dark) "dark" else "light"}_${layer.key}_$field"
 
+    /** On by default: the Pixel look is Illune Launcher's default drawer style. */
     @JvmStatic
-    fun isEnabled(context: Context): Boolean = prefs(context).getBoolean(KEY_ENABLED, false)
+    fun isEnabled(context: Context): Boolean = prefs(context).getBoolean(KEY_ENABLED, true)
 
     fun setEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()
@@ -83,7 +98,7 @@ object IlluneColorLab {
         applyChanges()
     }
 
-    /** Back to the AOSP recipe for every layer (the on/off switch is kept). */
+    /** Back to the Pixel recipe for every layer (the on/off switch is kept). */
     fun reset(context: Context) {
         val sp = prefs(context)
         val editor = sp.edit()

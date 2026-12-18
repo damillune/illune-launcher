@@ -4,7 +4,7 @@
     <!-- Labo de couleurs du tiroir -->
     <string name="illune_color_lab_title">Labo de couleurs</string>
     <string name="illune_color_lab_summary">Ajuster finement la carte du tiroir et le voile derrière</string>
-    <string name="illune_color_lab_intro">La carte du tiroir est faite de deux calques transparents posés sur le fond d\'écran flouté : une couche de fond qui éclaircit ou assombrit, et une couche de couleur qui teinte. Un voile est aussi dessiné derrière la carte. Les changements s\'appliquent à la réouverture du tiroir.</string>
+    <string name="illune_color_lab_intro">La carte du tiroir est faite de deux calques transparents posés sur le fond d\'écran flouté : une couche de fond qui éclaircit ou assombrit, et une couche de couleur qui teinte. Un voile est aussi dessiné derrière la carte. Les valeurs de départ reproduisent le tiroir du Pixel Launcher. Les changements s\'appliquent à la réouverture du tiroir.</string>
     <string name="illune_color_lab_enable">Utiliser le labo de couleurs</string>
     <string name="illune_color_lab_enable_desc">Remplace la couleur et l\'opacité du fond du tiroir</string>
     <string name="illune_color_lab_light">Thème clair</string>
@@ -21,7 +21,7 @@
     <string name="illune_color_lab_palette_accent1">Accent 1</string>
     <string name="illune_color_lab_palette_accent2">Accent 2</string>
     <string name="illune_color_lab_palette_accent3">Accent 3</string>
-    <string name="illune_color_lab_reset">Revenir aux valeurs d\'Android</string>
-    <string name="illune_color_lab_reset_desc">Remet la recette publique d\'Android sur tous les calques</string>
+    <string name="illune_color_lab_reset">Revenir à la recette Pixel</string>
+    <string name="illune_color_lab_reset_desc">Remet les valeurs du Pixel Launcher sur tous les calques</string>
     <string name="illune_color_lab_reset_confirm">Réinitialiser tous les calques du labo de couleurs ?</string>
 </resources>
