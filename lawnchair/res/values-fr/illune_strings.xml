@@ -27,6 +27,7 @@
 
     <!-- Espace privé (ticket 9) -->
     <string name="illune_private_space_search_title">Espace privé</string>
+    <string name="illune_private_space_search_subtitle">Appuyer pour ouvrir ou configurer</string>
     <string name="illune_private_space_heading">Espace privé</string>
     <string name="illune_private_space_hide">Masquer l\'espace privé lorsqu\'il est verrouillé</string>
     <string name="illune_private_space_hide_desc">Recherchez « espace privé » pour l\'ouvrir</string>

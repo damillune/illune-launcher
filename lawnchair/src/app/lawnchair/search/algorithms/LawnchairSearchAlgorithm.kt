@@ -84,7 +84,9 @@ sealed class LawnchairSearchAlgorithm(
 
         val appAndShortcutIndices = findAppAndShorcutIndices(filtered)
         val smallIconIndices = findIndices(filtered, SMALL_ICON_HORIZONTAL_TEXT)
+        // Illune: the private space card stands alone, apart from the web search cards
         val iconRowIndices = findIndices(filtered, ICON_HORIZONTAL_TEXT)
+            .filterNot { app.illune.privatespace.IllunePrivateSpaceSearchCard.isCard(filtered[it]) }
         val peopleTileIndices = findIndices(filtered, PEOPLE_TILE)
         val suggestionIndices = findIndices(filtered, HORIZONTAL_MEDIUM_TEXT)
         val fileIndices = findIndices(filtered, THUMBNAIL)
@@ -97,7 +99,10 @@ sealed class LawnchairSearchAlgorithm(
             val isLast = index == filtered.lastIndex || filtered[index + 1].isDivider
 
             // todo make quick launch work on non-app results
-            if (
+            if (app.illune.privatespace.IllunePrivateSpaceSearchCard.isCard(target)) {
+                // Illune: rounded corners all around
+                SearchAdapterItem.createAdapterItem(target, normalBackground)
+            } else if (
                 (target.isApp && target.layoutType == SMALL_ICON_HORIZONTAL_TEXT) ||
                 target.isShortcut
             ) {

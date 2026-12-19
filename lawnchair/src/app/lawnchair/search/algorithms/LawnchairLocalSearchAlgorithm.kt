@@ -197,10 +197,14 @@ class LawnchairLocalSearchAlgorithm(context: Context) : LawnchairSearchAlgorithm
         results: List<SearchResult>,
     ): List<SearchTargetCompat> {
         val factory = SearchTargetFactory(context)
+        // Illune: the private space gets its own card right after the apps, like the Pixel
+        val privateSpaceCard = app.illune.privatespace.IllunePrivateSpaceSearchCard.targets(context, results)
+        val otherResults = results.filterNot { app.illune.privatespace.IllunePrivateSpaceSearchCard.isResult(it) }
 
         // The new function is just a flatMap. It's declarative and beautiful.
         return sectionBuilders.flatMap { builder ->
-            builder.build(context, factory, results)
+            builder.build(context, factory, otherResults) +
+                (if (builder == AppsAndShortcutsSectionBuilder) privateSpaceCard else emptyList())
         }
     }
 }

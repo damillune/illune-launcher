@@ -27,6 +27,7 @@
 
     <!-- Private space (ticket 9) -->
     <string name="illune_private_space_search_title">Private space</string>
+    <string name="illune_private_space_search_subtitle">Tap to open or set up</string>
     <string name="illune_private_space_heading">Private space</string>
     <string name="illune_private_space_hide">Hide private space when it\'s locked</string>
     <string name="illune_private_space_hide_desc">Search for \"private space\" to open it</string>

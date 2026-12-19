@@ -3,9 +3,13 @@ package app.illune.icons
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.graphics.BitmapShader
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.ImageDecoder
+import android.graphics.Matrix
+import android.graphics.Paint
+import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
@@ -62,6 +66,14 @@ object IlluneGalleryIcons {
     }
 
     /** The icon for a stored picture, or null if the file is gone. */
+    // Raise it when the drawing of the icons changes, so the icon cache draws them again
+    private const val DRAWING_VERSION = 2
+
+    /** Part of the icon cache state of an app: changes when its gallery icon must be redrawn. */
+    @JvmStatic
+    fun cacheState(overrideState: String): String =
+        if (overrideState.contains("$PACK/")) ",ig=$DRAWING_VERSION" else ""
+
     fun load(context: Context, name: String): Drawable? = try {
         val file = File(File(context.filesDir, DIR), name)
         val picture = if (file.exists()) BitmapFactory.decodeFile(file.path) else null
@@ -70,8 +82,12 @@ object IlluneGalleryIcons {
         } else {
             // The layers of an adaptive icon are 1.5 times the size of the visible icon:
             // the picture goes in the middle so that it fills exactly the visible icon.
+            // Its edge pixels are stretched to the border of the layer, so rounding never
+            // leaves an empty line at the edge of the icon.
             val layer = Bitmap.createBitmap(picture.width * 3 / 2, picture.height * 3 / 2, Bitmap.Config.ARGB_8888)
-            Canvas(layer).drawBitmap(picture, picture.width / 4f, picture.height / 4f, null)
+            val shader = BitmapShader(picture, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
+            shader.setLocalMatrix(Matrix().apply { setTranslate(picture.width / 4f, picture.height / 4f) })
+            Canvas(layer).drawPaint(Paint(Paint.FILTER_BITMAP_FLAG).apply { this.shader = shader })
             CustomAdaptiveIconDrawable(
                 BitmapDrawable(context.resources, layer),
                 ColorDrawable(Color.TRANSPARENT),

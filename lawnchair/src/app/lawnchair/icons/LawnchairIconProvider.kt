@@ -246,7 +246,9 @@ class LawnchairIconProvider @Inject constructor(
             "dti=${prefs.drawerThemedIcons.get()}," +
             "fm=${prefs.forceIconMonochrome.get()}," +
             "ptis=$prioritizeThemedIconSource," +
-            "ov=$overrideState"
+            "ov=$overrideState" +
+            // Illune: redraw the gallery pictures when the way they are drawn changes
+            app.illune.icons.IlluneGalleryIcons.cacheState(overrideState)
     }
 
     override fun getThemeDataForPackage(packageName: String?): ThemeData? {
