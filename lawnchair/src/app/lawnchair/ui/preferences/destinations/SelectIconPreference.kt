@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import app.illune.ui.illuneGalleryIconGroup
+import app.illune.ui.illuneIconShapeGroup
 import app.illune.ui.rememberIlluneGalleryIconPicker
 import app.lawnchair.data.iconoverride.IconOverrideRepository
 import app.lawnchair.icons.picker.IconPickerItem
@@ -115,7 +116,7 @@ fun SelectIconPreference(componentKey: ComponentKey) {
         // Illune: a picture of the gallery as the icon
         illuneGalleryIconGroup(onClick = pickFromGallery)
         // Illune: an icon shape of its own for this app
-        app.illune.ui.illuneIconShapeGroup(componentKey)
+        illuneIconShapeGroup(componentKey)
     }
 }
 

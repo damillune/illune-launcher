@@ -57,7 +57,21 @@ jobs:
           } > keystore.properties
 
       - name: Build APK
-        run: ./gradlew assembleLawnWithQuickstepGithubRelease
+        run: |
+          set -o pipefail
+          ./gradlew assembleLawnWithQuickstepGithubRelease 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # Shows the compile errors as an annotation, readable without signing in
+      - name: Show build errors
+        if: failure()
+        run: |
+          [ -f "$RUNNER_TEMP/build.log" ] || exit 0
+          msg=$(grep -E -A3 '^e: |error:|What went wrong' "$RUNNER_TEMP/build.log" | grep -v -- '^--$' | head -60)
+          [ -n "$msg" ] || msg=$(tail -40 "$RUNNER_TEMP/build.log")
+          msg=${msg//'%'/'%25'}
+          msg=${msg//$'\r'/'%0D'}
+          msg=${msg//$'\n'/'%0A'}
+          echo "::error title=Erreurs de compilation::$msg"
 
       - name: Check APK signature
         run: |

@@ -38,6 +38,7 @@
     <string name="illune_icon_gallery_pick_desc">Cropped to the icon shape</string>
     <string name="illune_icon_gallery_error">Couldn\'t read this picture</string>
     <string name="illune_icon_shape_heading">Icon shape</string>
-    <string name="illune_icon_shape_label">Shape of this icon</string>
+    <string name="illune_icon_shape_show_grid">Grid</string>
+    <string name="illune_icon_shape_show_row">List</string>
     <string name="illune_icon_shape_default">Same as the other icons</string>
 </resources>

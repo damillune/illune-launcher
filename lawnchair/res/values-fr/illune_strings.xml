@@ -38,6 +38,7 @@
     <string name="illune_icon_gallery_pick_desc">Rognée selon la forme des icônes</string>
     <string name="illune_icon_gallery_error">Impossible de lire cette image</string>
     <string name="illune_icon_shape_heading">Forme de l\'icône</string>
-    <string name="illune_icon_shape_label">Forme de cette icône</string>
+    <string name="illune_icon_shape_show_grid">Grille</string>
+    <string name="illune_icon_shape_show_row">Liste</string>
     <string name="illune_icon_shape_default">Comme les autres icônes</string>
 </resources>
