@@ -24,4 +24,16 @@
     <string name="illune_color_lab_reset">Revenir à la recette Pixel</string>
     <string name="illune_color_lab_reset_desc">Remet les valeurs du Pixel Launcher sur tous les calques</string>
     <string name="illune_color_lab_reset_confirm">Réinitialiser tous les calques du labo de couleurs ?</string>
+
+    <!-- Espace privé (ticket 9) -->
+    <string name="illune_private_space_search_title">Espace privé</string>
+    <string name="illune_private_space_heading">Espace privé</string>
+    <string name="illune_private_space_hide">Masquer l\'espace privé lorsqu\'il est verrouillé</string>
+    <string name="illune_private_space_hide_desc">Recherchez « espace privé » pour l\'ouvrir</string>
+
+    <!-- Icône depuis la galerie (ticket 7) -->
+    <string name="illune_icon_gallery_heading">Depuis la galerie</string>
+    <string name="illune_icon_gallery_pick">Choisir une image</string>
+    <string name="illune_icon_gallery_pick_desc">Rognée selon la forme des icônes</string>
+    <string name="illune_icon_gallery_error">Impossible de lire cette image</string>
 </resources>

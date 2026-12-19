@@ -57,6 +57,8 @@ class LawnchairLocalSearchAlgorithm(context: Context) : LawnchairSearchAlgorithm
 
     private val searchProviders: List<SearchProvider> = listOf(
         SettingsSearchProvider,
+        // Illune: "private space" result when it's hidden and locked
+        app.illune.privatespace.IllunePrivateSpaceSearchProvider,
         FileSearchProvider,
         ContactsSearchProvider,
         WebSuggestionProvider,

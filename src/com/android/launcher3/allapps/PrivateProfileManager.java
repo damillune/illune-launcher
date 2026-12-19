@@ -217,6 +217,11 @@ public class PrivateProfileManager extends UserProfileManager {
     }
 
     public boolean isPrivateSpaceHiddenWhenLocked() {
+        // Illune: a third-party launcher can't read the hidden setting below: read the system
+        // option through Android 16's launcher API, or Illune's own option
+        if (app.illune.privatespace.IllunePrivateSpace.isHiddenWhenLocked(mAllApps.getContext())) {
+            return true;
+        }
         try {
             return SettingsCache.INSTANCE
                     .get(mAllApps.getContext()).getValue(PRIVATE_SPACE_HIDE_WHEN_LOCKED_URI, 0);

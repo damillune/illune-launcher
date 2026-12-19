@@ -47,6 +47,10 @@ class IconPackProvider @Inject constructor(
     }
 
     fun getDrawable(iconEntry: IconEntry, iconDpi: Int, user: UserHandle): Drawable? {
+        // Illune: icons made from a picture of the gallery
+        if (app.illune.icons.IlluneGalleryIcons.isGalleryIcon(iconEntry)) {
+            return app.illune.icons.IlluneGalleryIcons.load(context, iconEntry.name)
+        }
         val iconPack = getIconPackOrSystem(iconEntry.packPackageName) ?: return null
         iconPack.loadBlocking()
         val drawable = iconPack.getIcon(iconEntry, iconDpi) ?: return null

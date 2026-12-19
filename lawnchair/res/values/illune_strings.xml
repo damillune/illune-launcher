@@ -24,4 +24,16 @@
     <string name="illune_color_lab_reset">Back to the Pixel recipe</string>
     <string name="illune_color_lab_reset_desc">Restores the Pixel Launcher values on every layer</string>
     <string name="illune_color_lab_reset_confirm">Reset every layer of the color lab?</string>
+
+    <!-- Private space (ticket 9) -->
+    <string name="illune_private_space_search_title">Private space</string>
+    <string name="illune_private_space_heading">Private space</string>
+    <string name="illune_private_space_hide">Hide private space when it\'s locked</string>
+    <string name="illune_private_space_hide_desc">Search for \"private space\" to open it</string>
+
+    <!-- Icon from the gallery (ticket 7) -->
+    <string name="illune_icon_gallery_heading">From the gallery</string>
+    <string name="illune_icon_gallery_pick">Choose a picture</string>
+    <string name="illune_icon_gallery_pick_desc">Cropped to the icon shape</string>
+    <string name="illune_icon_gallery_error">Couldn\'t read this picture</string>
 </resources>

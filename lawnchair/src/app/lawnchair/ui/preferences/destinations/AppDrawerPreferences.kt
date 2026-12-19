@@ -217,6 +217,8 @@ fun AppDrawerPreferences(
                 adapter = prefs2.showScrollbar.getAdapter(),
             )
         }
+        // Illune: hide the locked private space when the system option can't be read
+        app.illune.ui.IllunePrivateSpacePreference()
     }
 }
 

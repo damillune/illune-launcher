@@ -156,6 +156,10 @@ class LawnchairIconProvider @Inject constructor(
         }
 
         val iconPackIcon = iconPackEntry?.let { iconPackProvider.getDrawable(it, iconDpi, user) }
+        // Illune: a picture from the gallery stays as it is (never replaced by a themed icon)
+        if (iconPackIcon != null && app.illune.icons.IlluneGalleryIcons.isGalleryIcon(iconEntry)) {
+            return iconPackIcon
+        }
         val systemIcon = super.getIcon(info, appInfo, iconDpi)
         val baseIcon = iconPackIcon ?: systemIcon
 

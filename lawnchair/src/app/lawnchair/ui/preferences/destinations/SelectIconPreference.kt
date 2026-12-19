@@ -12,6 +12,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import app.illune.ui.illuneGalleryIconGroup
+import app.illune.ui.rememberIlluneGalleryIconPicker
 import app.lawnchair.data.iconoverride.IconOverrideRepository
 import app.lawnchair.icons.picker.IconPickerItem
 import app.lawnchair.ui.preferences.LocalNavController
@@ -66,6 +68,8 @@ fun SelectIconPreference(componentKey: ComponentKey) {
 
     val overrideItem by repo.observeTarget(componentKey).collectAsStateWithLifecycle(initialValue = null)
     val hasOverride = overrideItem != null
+    // Illune: a picture of the gallery as the icon
+    val pickFromGallery = rememberIlluneGalleryIconPicker(componentKey, label)
 
     PreferenceLayoutLazyColumn(label = label) {
         if (hasOverride) {
@@ -108,6 +112,8 @@ fun SelectIconPreference(componentKey: ComponentKey) {
                 },
             )
         }
+        // Illune: a picture of the gallery as the icon
+        illuneGalleryIconGroup(onClick = pickFromGallery)
     }
 }
 
