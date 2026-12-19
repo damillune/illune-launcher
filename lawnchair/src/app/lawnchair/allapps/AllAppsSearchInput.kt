@@ -188,6 +188,11 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     showLens = lensIntent != null,
                 )
 
+                // Illune: the text field stops before the visible icons, so they can be tapped
+                androidx.compose.runtime.SideEffect {
+                    IlluneSearchBar.fitTextField(listOf(input, hint), state.endIcons.count { it.visible })
+                }
+
                 // Illune: same color and transparency as the private space card
                 val backgroundColor = IlluneSearchBar.drawerBackgroundColor(context)
 
@@ -226,9 +231,10 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     },
                     onEndIconClick = { id ->
                         when (id) {
-                            QsbIconId.MIC -> voiceIntent?.let { context.startActivity(it) }
+                            // Illune: Google's voice search and Lens, like the Pixel
+                            QsbIconId.MIC -> IlluneSearchBar.launchMic(context, voiceIntent)
 
-                            QsbIconId.LENS -> lensIntent?.let { context.startActivity(it) }
+                            QsbIconId.LENS -> IlluneSearchBar.launchLens(context, lensIntent)
 
                             QsbIconId.CLEAR -> {
                                 input.reset()
@@ -295,7 +301,8 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
 
                 setBackgroundVisibility(false, 0f)
                 animateHintVisibility(true)
-                animatePadding(initialPaddingLeft / 2, initialPaddingRight / 2)
+                // Illune: the icons move a bit further to the side, like the Pixel
+                animatePadding(initialPaddingLeft / 2, IlluneSearchBar.focusedPaddingEnd(context, initialPaddingRight))
             } else {
                 setBackgroundVisibility(true, 1f)
                 animateHintVisibility(false)

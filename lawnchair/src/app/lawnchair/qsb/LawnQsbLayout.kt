@@ -121,8 +121,9 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
                             onEndIconClick = { id ->
                                 runCatching {
                                     when (id) {
-                                        QsbIconId.MIC -> voiceIntent?.let { context.startActivity(it) }
-                                        QsbIconId.LENS -> lensIntent?.let { context.startActivity(it) }
+                                        // Illune: Google's voice search and Lens, like the Pixel
+                                        QsbIconId.MIC -> IlluneSearchBar.launchMic(context, voiceIntent)
+                                        QsbIconId.LENS -> IlluneSearchBar.launchLens(context, lensIntent)
                                         else -> null
                                     }
                                 }

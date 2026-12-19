@@ -389,7 +389,8 @@ fun LawnQsbUi(
                     method = state.startIcon.method,
                 ),
                 contentDescription = state.startIcon.contentDescription,
-                modifier = Modifier.size(24.dp),
+                // Illune: the Pixel's G size on each bar
+                modifier = Modifier.size(app.illune.qsb.IlluneSearchBar.startIconSize()),
             )
         }
 
