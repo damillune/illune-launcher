@@ -9,6 +9,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.res.ResourcesCompat
+import app.illune.qsb.IlluneSearchBar
 import app.lawnchair.theme.color.tokens.ColorTokens
 import com.android.launcher3.R
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
@@ -75,8 +76,11 @@ fun rememberThemedIconPainter(
     method: ThemingMethod = ThemingMethod.THEME_BY_LAYER_ID,
 ): Painter {
     val context = LocalContext.current
-    val drawable = remember(context, resId, themed, method) {
-        setThemedIconResource(context, resId, themed, method)
+    // Illune: Pixel-style search bar icons (gradient G, flat mic and Lens)
+    val illuneBar = IlluneSearchBar.LocalBar.current
+    val drawable = remember(context, resId, themed, method, illuneBar) {
+        IlluneSearchBar.pixelIcon(context, resId, themed, illuneBar)
+            ?: setThemedIconResource(context, resId, themed, method)
     }
     return rememberDrawablePainter(drawable)
 }

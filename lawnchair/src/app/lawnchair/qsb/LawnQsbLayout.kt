@@ -15,6 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.children
 import androidx.lifecycle.lifecycleScope
+import app.illune.qsb.IlluneSearchBar
 import app.lawnchair.LawnchairLauncher
 import app.lawnchair.animateToAllApps
 import app.lawnchair.launcher
@@ -240,7 +241,10 @@ class LawnQsbLayout(context: Context, attrs: AttributeSet?) : FrameLayout(contex
         fun getLensIntent(context: Context): Intent? {
             val lensIntent = Intent.makeMainActivity(ComponentName(LENS_PACKAGE, LENS_ACTIVITY))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-            if (context.packageManager.resolveActivity(lensIntent, 0) == null) return null
+            // Illune: fall back to Lens in the Google app (Pixels have no standalone Lens app)
+            if (context.packageManager.resolveActivity(lensIntent, 0) == null) {
+                return IlluneSearchBar.googleAppLensIntent(context)
+            }
 
             return lensIntent
         }

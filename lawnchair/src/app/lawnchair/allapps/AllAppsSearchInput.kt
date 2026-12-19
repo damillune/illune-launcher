@@ -21,6 +21,7 @@ import android.view.animation.DecelerateInterpolator
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -36,6 +37,7 @@ import androidx.core.view.isVisible
 import androidx.core.widget.addTextChangedListener
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.lifecycleScope
+import app.illune.qsb.IlluneSearchBar
 import app.lawnchair.launcher
 import app.lawnchair.preferences.PreferenceManager
 import app.lawnchair.preferences2.PreferenceManager2
@@ -165,7 +167,9 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     getSearchProvider(context, searchProviderPref)
                 }
                 val themedQsb by prefs2.themedHotseatQsb.asState()
-                val shouldShowIcons by prefs2.matchHotseatQsbStyle.asState()
+                // Illune: G, mic and Lens always shown, like the Pixel (Lawnchair's setting
+                // would also change what a tap on the home search bar does)
+                val shouldShowIcons = true
 
                 val supportsLens = searchProvider == Google || searchProvider == PixelSearch
                 val voiceIntent = remember(searchProvider, context) {
@@ -184,14 +188,11 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
                     showLens = lensIntent != null,
                 )
 
-                val backgroundColor = if (supportBlur) {
-                    ColorTokens.SearchboxHighlightBlur.resolveColor(context)
-                } else {
-                    ColorTokens.SearchboxHighlight.resolveColor(context)
-                }
+                // Illune: same color and transparency as the private space card
+                val backgroundColor = IlluneSearchBar.drawerBackgroundColor(context)
 
                 val backgroundAlpha by animateIntAsState(
-                    if (isFocused || !queryEmpty) 0 else 100,
+                    if (isFocused || !queryEmpty) 0 else IlluneSearchBar.drawerBackgroundAlpha(backgroundColor),
                 )
 
                 // Ignore other theme attributes to preserve existing behavior
@@ -242,11 +243,14 @@ class AllAppsSearchInput(context: Context, attrs: AttributeSet?) :
 
                 LawnchairTheme {
                     ProvideLifecycleState {
-                        LawnQsbUi(
-                            state = state,
-                            style = style,
-                            actions = actions,
-                        )
+                        // Illune: the drawer bar has its own icon colors
+                        CompositionLocalProvider(IlluneSearchBar.LocalBar provides IlluneSearchBar.Bar.DRAWER) {
+                            LawnQsbUi(
+                                state = state,
+                                style = style,
+                                actions = actions,
+                            )
+                        }
                     }
                 }
             }
