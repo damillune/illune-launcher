@@ -19,13 +19,16 @@ import android.content.Context
 import android.graphics.Path
 import android.graphics.Rect
 import android.graphics.drawable.AdaptiveIconDrawable
+import android.graphics.drawable.Drawable
 import android.os.UserHandle
 import com.android.launcher3.Flags
 import com.android.launcher3.InvariantDeviceProfile
 import com.android.launcher3.dagger.ApplicationContext
 import com.android.launcher3.dagger.LauncherAppSingleton
 import com.android.launcher3.dagger.LauncherComponentProvider.appComponent
+import com.android.launcher3.graphics.ShapeDelegate
 import com.android.launcher3.graphics.ThemeManager
+import com.android.launcher3.icons.BaseIconFactory.IconOptions
 import com.android.launcher3.pm.UserCache
 import com.android.launcher3.util.UserIconInfo
 import dagger.assisted.Assisted
@@ -62,9 +65,27 @@ internal constructor(
         return userCache.getUserInfo(user)
     }
 
+    // Illune: the icon shape of the app whose icon is being made, if it has one of its own
+    private var illuneShape: ShapeDelegate? = null
+
+    // Illune: an icon shape of its own for one app
+    override fun createBadgedIconBitmap(icon: Drawable, options: IconOptions?): BitmapInfo {
+        val shape = app.illune.icons.IlluneIconShapes.shapeFor(mContext, options?.mSourceHint?.key)
+            ?: return super.createBadgedIconBitmap(icon, options)
+        // The white layer behind themed icons is shared by all icons: make it with the usual shape
+        getWhiteShadowLayer()
+        illuneShape = shape
+        try {
+            return super.createBadgedIconBitmap(icon, options)
+        } finally {
+            illuneShape = null
+        }
+    }
+
     override fun getShapePath(drawable: AdaptiveIconDrawable, iconBounds: Rect): Path {
         if (!Flags.enableLauncherIconShapes()) return super.getShapePath(drawable, iconBounds)
-        return themeManager.iconShape.getPath(iconBounds)
+        // Illune: the app's own shape, if it has one
+        return (illuneShape ?: themeManager.iconShape).getPath(iconBounds)
     }
 
     override fun close() {

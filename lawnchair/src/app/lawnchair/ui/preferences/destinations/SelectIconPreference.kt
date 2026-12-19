@@ -114,6 +114,8 @@ fun SelectIconPreference(componentKey: ComponentKey) {
         }
         // Illune: a picture of the gallery as the icon
         illuneGalleryIconGroup(onClick = pickFromGallery)
+        // Illune: an icon shape of its own for this app
+        app.illune.ui.illuneIconShapeGroup(componentKey)
     }
 }
 

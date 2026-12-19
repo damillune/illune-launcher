@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Illune: Android's private space icon (a shield in a circle) as an adaptive icon,
+     drawn from vectors at full size for the search card. The circle fills the visible part. -->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/materialColorSurfaceContainerLowest" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/ic_private_space_with_background"
+            android:inset="16.6667%" />
+    </foreground>
+</adaptive-icon>
