@@ -15,8 +15,10 @@ import android.util.Log
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.res.ResourcesCompat
@@ -50,10 +52,10 @@ object IlluneSearchBar {
 
     // Sizes and spacing measured on Pixel screenshots (issue #6, build 8 feedback)
     private const val END_ICON_SCALE = 0.875f
-    private const val MIC_SHIFT_DP = 7f
-    private const val LENS_SHIFT_DP = 5f
     private const val END_ICON_WIDTH_DP = 56
-    private const val LAST_ICON_OFFSET_DP = 6
+
+    // The mic button overlaps the Lens button a little: their icons are 48dp apart, like the Pixel
+    private const val END_ICON_OVERLAP_DP = 8
     private const val TEXT_MARGIN_START_DP = 44
     private const val TEXT_MARGIN_END_DP = 28
     private const val FOCUSED_EXTRA_END_SHIFT_DP = 4
@@ -153,6 +155,13 @@ object IlluneSearchBar {
         false
     }
 
+    /**
+     * Buttons at the end of a search bar: the last one (Lens or clear) touches the end of the bar,
+     * so its pressed bubble follows the rounded end; the others move a bit towards it.
+     */
+    fun endIconModifier(isLast: Boolean): Modifier =
+        if (isLast) Modifier else Modifier.offset(x = END_ICON_OVERLAP_DP.dp)
+
     /** Size of the G: a bit bigger on the home screen than in the app drawer, like the Pixel. */
     @Composable
     fun startIconSize(): Dp = when (LocalBar.current) {
@@ -169,10 +178,10 @@ object IlluneSearchBar {
         val firstView = views.firstOrNull() ?: return
         val density = firstView.resources.displayMetrics.density
         val wrapperPaddingEnd = (firstView.parent as? ViewGroup)?.paddingEnd ?: 0
-        val iconsDp = when (visibleEndIcons) {
-            0 -> 0
-            1 -> END_ICON_WIDTH_DP + LAST_ICON_OFFSET_DP
-            else -> END_ICON_WIDTH_DP * visibleEndIcons
+        val iconsDp = if (visibleEndIcons <= 0) {
+            0
+        } else {
+            END_ICON_WIDTH_DP * visibleEndIcons - END_ICON_OVERLAP_DP * (visibleEndIcons - 1)
         }
         val marginEnd = maxOf(
             (TEXT_MARGIN_END_DP * density).roundToInt(),
@@ -209,29 +218,28 @@ object IlluneSearchBar {
         if (!themed) return null
         return when (resId) {
             R.drawable.ic_super_g_color -> IlluneGradientGDrawable(context)
-            R.drawable.ic_mic_color -> flatIcon(context, R.drawable.ic_mic_flat, bar, MIC_SHIFT_DP)
-            R.drawable.ic_lens_color -> flatIcon(context, R.drawable.ic_lens, bar, LENS_SHIFT_DP)
+            R.drawable.ic_mic_color -> flatIcon(context, R.drawable.ic_mic_flat, bar)
+            R.drawable.ic_lens_color -> flatIcon(context, R.drawable.ic_lens, bar)
             else -> null
         }
     }
 
-    private fun flatIcon(context: Context, @DrawableRes resId: Int, bar: Bar, shiftDp: Float): Drawable? {
+    private fun flatIcon(context: Context, @DrawableRes resId: Int, bar: Bar): Drawable? {
         val drawable = ResourcesCompat.getDrawable(context.resources, resId, context.theme)?.mutate()
             ?: return null
         drawable.setTint(flatIconColor(bar).resolveColor(context))
-        return FramedIcon(drawable, END_ICON_SCALE, shiftDp * context.resources.displayMetrics.density)
+        return ScaledIcon(drawable, END_ICON_SCALE)
     }
 
-    /** Draws an icon smaller and moved sideways inside its bounds (the button stays where it is). */
-    private class FramedIcon(
+    /** Draws an icon smaller, in the middle of its bounds. */
+    private class ScaledIcon(
         icon: Drawable,
         private val scale: Float,
-        private val shiftPx: Float,
     ) : DrawableWrapper(icon) {
         override fun onBoundsChange(bounds: Rect) {
             val width = bounds.width() * scale
             val height = bounds.height() * scale
-            val left = bounds.exactCenterX() - width / 2f + shiftPx
+            val left = bounds.exactCenterX() - width / 2f
             val top = bounds.exactCenterY() - height / 2f
             drawable?.setBounds(
                 left.roundToInt(),

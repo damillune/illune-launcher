@@ -412,9 +412,8 @@ fun LawnQsbUi(
                         icon = icon,
                         shape = shape,
                         onClick = { actions.onEndIconClick(icon.id) },
-                        modifier = Modifier.addIf(isLast) {
-                            offset(x = (-6).dp)
-                        },
+                        // Illune: Lens touches the end of the bar and the mic moves towards it, like the Pixel
+                        modifier = app.illune.qsb.IlluneSearchBar.endIconModifier(isLast),
                     )
                 }
             }
